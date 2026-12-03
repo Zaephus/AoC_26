@@ -104,7 +104,72 @@ void dayTwoPartTwo() {
     std::cout << "Distance: " << distance << std::endl;
 }
 
+void dayThree() {
+    const std::vector<std::string> lines = TextHandler::loadFile("Inputs/Day_3.txt");
+
+    long long squareCount = 0;
+
+    for (int row = 0; row < lines.size(); row++) {
+
+        for (int firstIndex = 0; firstIndex < lines[row].size(); firstIndex++) {
+            if (lines[row][firstIndex] == '#' && firstIndex + 1 < lines[row].size()) {
+                for (int secondIndex = firstIndex + 1; secondIndex < lines[row].size(); secondIndex++) {
+                    if (lines[row][secondIndex] == '#') {
+                        int distance = secondIndex - firstIndex;
+
+                        if (row + distance >= lines.size()) {
+                            continue;                        
+                        }                                    
+                        
+                        if (lines[row + distance][firstIndex] == '#' && lines[row + distance][secondIndex] == '#') {
+                            squareCount++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    std::cout << "Amount of squares: " << squareCount << std::endl;
+}
+
+void dayThreePartTwo() {
+    const std::vector<std::string> lines = TextHandler::loadFile("Inputs/Day_3.txt");
+
+    long long squareCount = 0;
+
+    for (int row = 0; row < lines.size(); row++) {
+
+        for (int firstIndex = 0; firstIndex < lines[row].size(); firstIndex++) {
+            if (lines[row][firstIndex] == '#' && firstIndex + 1 < lines[row].size()) {            
+                for (int secondIndex = firstIndex + 1; secondIndex < lines[row].size(); secondIndex++) {
+                    for (int y = 0; y <= secondIndex; y++) {
+
+                        if (row + y >= lines.size()) {
+                            break;
+                        }
+
+                        if (lines[row + y][secondIndex] == '#') {
+                            int xDistance = secondIndex - firstIndex;
+                            
+                            if (row + y + xDistance >= lines.size() || firstIndex - y < 0) {
+                                break;                        
+                            }                                    
+                            
+                            if (lines[row + xDistance][firstIndex - y] == '#' && lines[row + y + xDistance][secondIndex - y] == '#') {
+                                squareCount++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    std::cout << "Amount of squares: " << squareCount << std::endl;
+}
+
 int main(int, char**) {
-    dayTwoPartTwo();
+    dayThreePartTwo();
     return 0;
 }
