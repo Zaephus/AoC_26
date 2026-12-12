@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 
+#include "Day_4/Day4.h"
 #include "TextHandler.h"
 
 void dayOne() {
@@ -170,6 +171,6 @@ void dayThreePartTwo() {
 }
 
 int main(int, char**) {
-    dayThreePartTwo();
+    calculateDayFourPartTwo();
     return 0;
 }

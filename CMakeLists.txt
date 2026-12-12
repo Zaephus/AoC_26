@@ -7,6 +7,8 @@ add_executable(AoC_26
     main.cpp
     Helper/TextHandler.cpp
     Helper/TextHandler.h
+    Day_4/Day4.h
+    Day_4/Day4.cpp
 )
 
 target_include_directories(AoC_26 PUBLIC
