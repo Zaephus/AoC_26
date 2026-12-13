@@ -11,6 +11,8 @@ add_executable(AoC_26
     Day_4/Day4.cpp
     Day_5/Day5.h
     Day_5/Day5.cpp
+    Day_6/Day6.h
+    Day_6/Day6.cpp
 )
 
 target_include_directories(AoC_26 PUBLIC

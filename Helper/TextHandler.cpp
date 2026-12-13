@@ -22,3 +22,19 @@ std::vector<std::string> TextHandler::loadFile(const std::string& _path, const c
 
     return lines;
 }
+
+std::vector<std::string> TextHandler::split(const std::string& _string, const std::string& _delimiter) {
+    std::vector<std::string> parts;
+
+    size_t start = 0;
+    size_t pos;
+
+    while ((pos = _string.find(_delimiter, start)) != std::string::npos) {
+        parts.push_back(_string.substr(start, pos - start));
+        start = pos + _delimiter.length();   // jump past the delimiter
+    }
+
+    parts.push_back(_string.substr(start));   // the final piece
+    
+    return parts;
+}
